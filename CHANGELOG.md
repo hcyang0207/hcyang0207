@@ -5,6 +5,18 @@
 
 ---
 
+## [Update] - 2026-12-08
+### 技能樹全面升級：新增 AI Agent、Claude Code、Codex 與 AI 技能開發（Agent Skills）
+- **首頁核心能力與 SEO 同步升級**（`index.html`）：
+  - 於「關於我」個人簡介與亮點區塊新增 **「🤖 AI Agent 工程・Claude Code / Codex 與 AI 技能開發」** 專屬亮點，強調 AI-Native 開發範式、專案級自動化編程與客製化 Agent Skills 封裝能力。
+  - 更新個人名片卡（Speaker Card）核心領域標籤、網頁 Title、Meta Description、Keywords 與 JSON-LD `knowsAbout` 結構化資料。
+  - 經歷入口摘要同步升級為「六大專長與歷年經歷摘要」。
+- **歷年經歷頁專長區塊擴充為「六大核心專長領域」**（`experience.html` & `style.css`）：
+  - 新增 **「AI Agent 工程・Claude Code / Codex 與 AI 技能開發」** 特色專長卡片（`domain-card-featured`），完整呈現 `AI Agent`、`Claude Code`、`Codex`、`AI 技能開發 (Agent Skills)`、`AI 自動化工作流` 與 `Prompt Engineering` 實力。
+  - 調整 `.domain-card:last-child:nth-child(odd)` 規則，讓 6 張卡片在桌面版自動呈現對稱美觀的 2×3 雙欄網格。
+
+---
+
 ## [Update] - 2026-11-23
 ### 全面深化 SEO 架構與社群標籤優化
 - **社群與分享標籤完整化**（全站 5 個 HTML 頁面）：

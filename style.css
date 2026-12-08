@@ -866,7 +866,7 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: var(--shadow-sm);
 }
 
-.domain-card:last-child {
+.domain-card:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
 
