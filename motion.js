@@ -35,8 +35,23 @@
   wrap.appendChild(back); wrap.appendChild(img);
   wrap.appendChild(glow);
   var layers = wrap.querySelectorAll('[data-depth]');
+  var hovering = false;
+  // Idle drift: layers breathe slowly even without the pointer.
+  (function drift(t) {
+    if (!hovering) {
+      var x = Math.sin(t / 2600) * 0.35;
+      var y = Math.cos(t / 3400) * 0.3;
+      layers.forEach(function (el) {
+        var d = parseFloat(el.dataset.depth);
+        el.style.transform = 'translate3d(' + (-x * d) + 'px,' + (-y * d) + 'px,0)';
+      });
+      wrap.style.transform = 'perspective(900px) rotateY(' + (x * 3) + 'deg) rotateX(' + (-y * 3) + 'deg)';
+    }
+    requestAnimationFrame(drift);
+  })(0);
   var raf = null;
   wrap.addEventListener('pointermove', function (e) {
+    hovering = true;
     var r = wrap.getBoundingClientRect();
     var x = (e.clientX - r.left) / r.width - 0.5;
     var y = (e.clientY - r.top) / r.height - 0.5;
@@ -50,6 +65,7 @@
     });
   });
   wrap.addEventListener('pointerleave', function () {
+    hovering = false;
     layers.forEach(function (el) { el.style.transform = ''; });
     wrap.style.transform = '';
   });
