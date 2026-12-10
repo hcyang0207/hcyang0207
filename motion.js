@@ -32,12 +32,8 @@
   var back = document.createElement('div'); back.className = 'hero-layer hero-layer-back'; back.dataset.depth = '6';
   var glow = document.createElement('div'); glow.className = 'hero-layer hero-layer-glow'; glow.dataset.depth = '14';
   img.dataset.depth = '10';
-  var chip1 = document.createElement('span'); chip1.className = 'hero-chip chip-a'; chip1.textContent = 'PHP / Laravel'; chip1.dataset.depth = '26';
-  var chip2 = document.createElement('span'); chip2.className = 'hero-chip chip-b'; chip2.textContent = 'IoT 軟硬整合'; chip2.dataset.depth = '34';
-  var seal = document.createElement('img'); seal.src = 'logo.svg'; seal.alt = ''; seal.className = 'hero-seal'; seal.dataset.depth = '42';
   wrap.appendChild(back); wrap.appendChild(img);
   wrap.appendChild(glow);
-  wrap.appendChild(chip1); wrap.appendChild(chip2); wrap.appendChild(seal);
   var layers = wrap.querySelectorAll('[data-depth]');
   var raf = null;
   wrap.addEventListener('pointermove', function (e) {
