@@ -19,3 +19,41 @@
   targets.forEach(function (el) { io.observe(el); });
   setTimeout(function () { targets.forEach(show); }, 2500);
 })();
+
+// Layered hero visual: back plate, photo, glow and floating chips move
+// at different depths with the pointer, like stacked image layers.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var img = document.querySelector('.hero-photo');
+  if (!img || !img.parentNode) return;
+  var wrap = document.createElement('div');
+  wrap.className = 'hero-visual';
+  img.parentNode.insertBefore(wrap, img);
+  var back = document.createElement('div'); back.className = 'hero-layer hero-layer-back'; back.dataset.depth = '6';
+  var glow = document.createElement('div'); glow.className = 'hero-layer hero-layer-glow'; glow.dataset.depth = '14';
+  img.dataset.depth = '10';
+  var chip1 = document.createElement('span'); chip1.className = 'hero-chip chip-a'; chip1.textContent = 'PHP / Laravel'; chip1.dataset.depth = '26';
+  var chip2 = document.createElement('span'); chip2.className = 'hero-chip chip-b'; chip2.textContent = 'IoT 軟硬整合'; chip2.dataset.depth = '34';
+  var seal = document.createElement('img'); seal.src = 'logo.svg'; seal.alt = ''; seal.className = 'hero-seal'; seal.dataset.depth = '42';
+  wrap.appendChild(back); wrap.appendChild(img); wrap.appendChild(glow);
+  wrap.appendChild(chip1); wrap.appendChild(chip2); wrap.appendChild(seal);
+  var layers = wrap.querySelectorAll('[data-depth]');
+  var raf = null;
+  wrap.addEventListener('pointermove', function (e) {
+    var r = wrap.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width - 0.5;
+    var y = (e.clientY - r.top) / r.height - 0.5;
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () {
+      layers.forEach(function (el) {
+        var d = parseFloat(el.dataset.depth);
+        el.style.transform = 'translate3d(' + (-x * d) + 'px,' + (-y * d) + 'px,0)';
+      });
+      wrap.style.transform = 'perspective(900px) rotateY(' + (x * 4) + 'deg) rotateX(' + (-y * 4) + 'deg)';
+    });
+  });
+  wrap.addEventListener('pointerleave', function () {
+    layers.forEach(function (el) { el.style.transform = ''; });
+    wrap.style.transform = '';
+  });
+})();
