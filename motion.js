@@ -35,7 +35,13 @@
   var chip1 = document.createElement('span'); chip1.className = 'hero-chip chip-a'; chip1.textContent = 'PHP / Laravel'; chip1.dataset.depth = '26';
   var chip2 = document.createElement('span'); chip2.className = 'hero-chip chip-b'; chip2.textContent = 'IoT 軟硬整合'; chip2.dataset.depth = '34';
   var seal = document.createElement('img'); seal.src = 'logo.svg'; seal.alt = ''; seal.className = 'hero-seal'; seal.dataset.depth = '42';
-  wrap.appendChild(back); wrap.appendChild(img); wrap.appendChild(glow);
+  wrap.appendChild(back); wrap.appendChild(img);
+  // Cut-out layers from the photo itself: mug & plant, notebook, tools.
+  [['slice-mug','30'],['slice-book','22'],['slice-tools','36']].forEach(function (pair) {
+    var c = img.cloneNode(); c.className = 'hero-slice ' + pair[0];
+    c.alt = ''; c.dataset.depth = pair[1]; wrap.appendChild(c);
+  });
+  wrap.appendChild(glow);
   wrap.appendChild(chip1); wrap.appendChild(chip2); wrap.appendChild(seal);
   var layers = wrap.querySelectorAll('[data-depth]');
   var raf = null;
