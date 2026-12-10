@@ -2644,9 +2644,8 @@ h1, h2, .section-title, .contact-title, .hero-title { letter-spacing: .02em; lin
 
 
 /* Gentle motion */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.revealed { opacity: 1; transform: none; }
-.hero-photo, .story-photo { will-change: transform; }
 .compact-project-item, .domain-card, .lecture-card, .contact-option-card { transition: transform .35s ease, border-color .35s ease; }
 .compact-project-item:hover, .domain-card:hover, .lecture-card:hover, .contact-option-card:hover { transform: translateY(-3px); }
 .brand-logo-img { transition: transform .4s ease; }
