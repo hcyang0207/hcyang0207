@@ -126,7 +126,7 @@ const PROJECTS_DATA = [
       "<strong>教學與安裝資源配套：</strong>提供完整驅動安裝檔、主程式安裝包與 5 部實機操作影片指引。"
     ],
     techStack: ["Desktop Application", "FM220U 驅動整合", "皮紋影像辨識採集", "客戶資料庫管理", "Windows 系統軟體"],
-    url: "software/fp/index.html",
+    url: "software/fp/",
     urlDisplay: "https://hc.csv.tw/software/fp/",
     buttonText: "前往皮紋採集系統下載頁",
     isExternal: false

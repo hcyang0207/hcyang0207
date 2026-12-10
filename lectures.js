@@ -766,10 +766,16 @@ function setupLightbox() {
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
     overlay.innerHTML = `
-      <div class="lightbox-container" onclick="event.stopPropagation()">
+      <div class="lightbox-container" id="lightboxContainer" onclick="event.stopPropagation()">
         <button class="lightbox-close" id="lightboxClose" aria-label="關閉燈箱">&times;</button>
-        <img src="" alt="" class="lightbox-img" id="lightboxImg" />
-        <div class="lightbox-caption" id="lightboxCaption"></div>
+        <div class="lightbox-media">
+          <img src="" alt="" class="lightbox-img" id="lightboxImg" />
+          <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+        <aside class="lightbox-story" id="lightboxStory" aria-label="獎狀背後的故事" hidden>
+          <p class="lightbox-story-eyebrow">獎狀背後的故事</p>
+          <div class="lightbox-story-body" id="lightboxStoryBody"></div>
+        </aside>
       </div>
     `;
     document.body.appendChild(overlay);
@@ -789,8 +795,11 @@ function setupLightbox() {
     });
   }
 
+  const lightboxContainer = document.getElementById("lightboxContainer");
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxStory = document.getElementById("lightboxStory");
+  const lightboxStoryBody = document.getElementById("lightboxStoryBody");
 
   lightboxLinks.forEach(link => {
     link.addEventListener("click", (e) => {
@@ -805,6 +814,17 @@ function setupLightbox() {
       if (lightboxCaption) {
         lightboxCaption.textContent = title;
         lightboxCaption.style.display = title ? "block" : "none";
+      }
+
+      const storyTargetId = link.getAttribute("data-story-target");
+      const storyTemplate = storyTargetId ? document.getElementById(storyTargetId) : null;
+      const hasStory = Boolean(storyTemplate && lightboxStory && lightboxStoryBody);
+      if (lightboxContainer) {
+        lightboxContainer.classList.toggle("has-story", hasStory);
+      }
+      if (lightboxStory && lightboxStoryBody) {
+        lightboxStoryBody.innerHTML = hasStory ? storyTemplate.innerHTML : "";
+        lightboxStory.hidden = !hasStory;
       }
 
       overlay.classList.add("active");
